@@ -78,7 +78,7 @@
         .confetti { position: fixed; pointer-events: none; z-index: 9999; animation: confetti-fall linear forwards; }
         @keyframes confetti-fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
 
-        /* ===== LYRICS PAGE STYLES ===== */
+        /* ===== LYRICS PAGE STYLES - ENHANCED ===== */
         .lyrics-page-box { position: relative; z-index: 10; width: 95%; max-width: 600px; height: 85vh; background: rgba(0,0,0,0.25); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
 
         /* Visualizer */
@@ -99,24 +99,161 @@
         .lyrics-scroll::-webkit-scrollbar { width: 3px; }
         .lyrics-scroll::-webkit-scrollbar-thumb { background: rgba(255,20,147,0.3); border-radius: 3px; }
 
-        /* Section Headers */
-        .lyric-section { font-family: var(--font-script); font-size: clamp(1.4rem, 3.5vw, 2rem); color: var(--gold); text-shadow: 0 0 15px rgba(255,215,0,0.3); margin: 25px 0 15px; opacity: 0; transform: translateY(15px); transition: all 0.8s ease; }
-        .lyric-section.visible { opacity: 1; transform: translateY(0); }
+        /* ===== ENHANCED SECTION HEADERS ===== */
+        .lyric-section { 
+            font-family: var(--font-script); 
+            font-size: clamp(1.6rem, 4vw, 2.2rem); 
+            color: var(--gold); 
+            text-shadow: 0 0 15px rgba(255,215,0,0.3); 
+            margin: 30px 0 18px; 
+            opacity: 0; 
+            transform: translateY(20px) scale(0.9); 
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); 
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        .lyric-section.visible { opacity: 1; transform: translateY(0) scale(1); }
+        .lyric-section::before,
+        .lyric-section::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .lyric-section::before { right: 100%; }
+        .lyric-section::after { left: 100%; }
 
         /* Paragraph Container */
-        .lyric-paragraph { margin: 12px 0; padding: 8px 0; line-height: 2.2; }
+        .lyric-paragraph { margin: 14px 0; padding: 10px 0; line-height: 2.4; }
 
-        /* Individual Word */
-        .lyric-word { display: inline-block; font-family: var(--font-body); font-size: clamp(1rem, 2.5vw, 1.25rem); color: rgba(255,255,255,0.25); margin: 0 3px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0; transform: translateY(8px); }
-        .lyric-word.visible { opacity: 1; transform: translateY(0); }
-        .lyric-word.active { color: var(--neon-pink-light); text-shadow: 0 0 12px rgba(255,105,180,0.5), 0 0 25px rgba(255,105,180,0.2); font-weight: 500; transform: scale(1.08); }
-        .lyric-word.past { color: rgba(255,255,255,0.5); text-shadow: none; transform: scale(1); }
+        /* ===== ENHANCED INDIVIDUAL WORD ===== */
+        .lyric-word { 
+            display: inline-block; 
+            font-family: var(--font-body); 
+            font-size: clamp(1.05rem, 2.8vw, 1.35rem); 
+            color: rgba(255,255,255,0.15); 
+            margin: 0 3px; 
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); 
+            opacity: 0; 
+            transform: translateY(12px) scale(0.85); 
+            filter: blur(2px);
+            letter-spacing: 0.5px;
+        }
+        .lyric-word.visible { 
+            opacity: 1; 
+            transform: translateY(0) scale(1); 
+            filter: blur(0);
+        }
+        .lyric-word.active { 
+            color: var(--neon-pink-light); 
+            text-shadow: 0 0 15px rgba(255,105,180,0.6), 0 0 30px rgba(255,105,180,0.3), 0 0 50px rgba(255,105,180,0.15); 
+            font-weight: 600; 
+            transform: scale(1.12) translateY(-2px); 
+            filter: blur(0);
+        }
+        .lyric-word.past { 
+            color: rgba(255,255,255,0.45); 
+            text-shadow: none; 
+            transform: scale(1); 
+            filter: blur(0);
+        }
 
-        /* End Message */
-        .end-message { font-family: var(--font-script); font-size: clamp(1.8rem, 5vw, 3rem); color: var(--gold); text-shadow: 0 0 20px rgba(255,215,0,0.4); margin: 30px 0; opacity: 0; transform: scale(0.8); transition: all 1s ease; }
-        .end-message.show { opacity: 1; transform: scale(1); }
+        /* ===== ENHANCED END MESSAGE ===== */
+        .end-message { 
+            font-family: var(--font-script); 
+            font-size: clamp(2rem, 5.5vw, 3.2rem); 
+            color: var(--gold); 
+            text-shadow: 0 0 25px rgba(255,215,0,0.4), 0 0 50px rgba(255,215,0,0.2); 
+            margin: 40px 0 20px; 
+            opacity: 0; 
+            transform: scale(0.7) translateY(30px); 
+            transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1); 
+        }
+        .end-message.show { opacity: 1; transform: scale(1) translateY(0); }
 
-        .end-sub { font-family: var(--font-body); font-size: clamp(0.8rem, 2vw, 0.95rem); color: rgba(255,255,255,0.7); margin-top: 8px; letter-spacing: 2px; text-transform: uppercase; }
+        .end-sub { 
+            font-family: var(--font-body); 
+            font-size: clamp(0.85rem, 2vw, 1rem); 
+            color: rgba(255,255,255,0.7); 
+            margin-top: 10px; 
+            letter-spacing: 3px; 
+            text-transform: uppercase; 
+            opacity: 0;
+            transition: opacity 1s ease 0.5s;
+        }
+        .end-message.show .end-sub { opacity: 1; }
+
+        /* ===== SONG FADE-IN OVERLAY ===== */
+        .song-fade-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 13, 26, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transition: opacity 2.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 2.5s;
+            border-radius: 20px;
+        }
+        .song-fade-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .fade-icon {
+            font-size: 3rem;
+            animation: fade-icon-pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes fade-icon-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+        .fade-text {
+            font-family: var(--font-script);
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--text-light);
+            text-shadow: 0 0 20px rgba(255,20,147,0.3);
+            opacity: 0;
+            animation: fade-text-in 1s ease forwards 0.3s;
+        }
+        @keyframes fade-text-in {
+            to { opacity: 1; }
+        }
+        .fade-sub {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fade-text-in 1s ease forwards 0.8s;
+        }
+        .fade-progress {
+            width: 120px;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fade-text-in 1s ease forwards 0.5s;
+        }
+        .fade-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-pink), var(--gold));
+            border-radius: 2px;
+            animation: progress-fill 2.5s ease-in-out forwards 0.5s;
+        }
+        @keyframes progress-fill {
+            to { width: 100%; }
+        }
 
         /* Floating hearts */
         .heart-float { position: absolute; font-size: 14px; color: var(--neon-pink); opacity: 0.6; animation: heart-float-anim 4s ease-in-out infinite; pointer-events: none; }
@@ -126,7 +263,7 @@
         .watermark { position: fixed; bottom: 10px; right: 12px; font-family: var(--font-script); font-size: 0.9rem; color: rgba(255,255,255,0.3); z-index: 10000; pointer-events: none; text-shadow: 0 0 6px rgba(255,20,147,0.15); letter-spacing: 1px; }
 
         /* Responsive */
-        @media (max-width: 480px) { .content-box { width: 94%; padding: 20px 16px; } .lyrics-page-box { width: 96%; padding: 15px; } .lyric-word { margin: 0 2px; font-size: 0.95rem; } }
+        @media (max-width: 480px) { .content-box { width: 94%; padding: 20px 16px; } .lyrics-page-box { width: 96%; padding: 15px; } .lyric-word { margin: 0 2px; font-size: 1rem; } }
         @media (max-height: 650px) { .content-box { max-height: 92vh; padding: 16px 12px; } .main-title { font-size: clamp(1.5rem, 4vw, 2.5rem); } }
     </style>
 <base target="_blank">
@@ -179,6 +316,16 @@
         <div class="page-bg" style="background: linear-gradient(135deg, #0a0a1a 0%, #1a0a1a 15%, #2d1b2e 30%, #4a1a3e 45%, #6b1a4e 60%, #8b1a5e 75%, #ab1a6e 90%, #cb1a7e 100%);"></div>
         <div class="floating-elements" id="float3"></div>
         <div class="lyrics-page-box">
+            <!-- Song Fade-In Overlay -->
+            <div class="song-fade-overlay" id="songFadeOverlay">
+                <div class="fade-icon">🎧</div>
+                <div class="fade-text">Perfect</div>
+                <div class="fade-sub">Ed Sheeran</div>
+                <div class="fade-progress">
+                    <div class="fade-progress-bar"></div>
+                </div>
+            </div>
+
             <div class="visualizer" id="visualizer">
                 <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
                 <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
@@ -203,11 +350,12 @@
 
     <script>
         // ============================================
-        // CONFIG - YEH VARIABLE HAI, ISKO CHANGE KAR SAKTE HO
+        // CONFIG
         // ============================================
         const CONFIG = {
             typewriterSpeed: 45,
-            wordPreload: 0.1,  // Kitne seconds pehle word dikhe (default 0.5)
+            wordPreload: 0.2,
+            fadeInDuration: 2.5, // seconds for song fade-in overlay
         };
 
         let isTyping = false;
@@ -371,6 +519,7 @@
             const replayBtn = document.getElementById('replayBtn');
             const endMsg = document.getElementById('endMessage');
             const scroll = document.getElementById('lyricsScroll');
+            const fadeOverlay = document.getElementById('songFadeOverlay');
 
             // Build lyrics HTML
             content.innerHTML = '';
@@ -406,13 +555,36 @@
             endMsg.classList.remove('show');
             replayBtn.style.display = 'none';
 
+            // Show fade overlay
+            fadeOverlay.classList.remove('hidden');
+
             // Play music
             audio.currentTime = 0;
+            audio.volume = 0;
+
             audio.play().then(() => {
                 musicPlaying = true;
+
+                // Fade in volume
+                let vol = 0;
+                const fadeInterval = setInterval(() => {
+                    vol += 0.02;
+                    if (vol >= 1) {
+                        vol = 1;
+                        clearInterval(fadeInterval);
+                    }
+                    audio.volume = vol;
+                }, 50);
+
+                // Hide overlay after fade duration
+                setTimeout(() => {
+                    fadeOverlay.classList.add('hidden');
+                }, CONFIG.fadeInDuration * 1000);
+
                 startWordSync(allWords, endMsg, replayBtn, scroll);
             }).catch(() => {
                 // Show tap to play
+                fadeOverlay.classList.add('hidden');
                 const tapMsg = document.createElement('div');
                 tapMsg.className = 'lyric-word visible';
                 tapMsg.textContent = "🔊 Tap anywhere to play music";
@@ -436,8 +608,28 @@
                 replayBtn.style.display = 'none';
                 endMsg.classList.remove('show');
                 audio.currentTime = 0;
+                audio.volume = 0;
                 audio.play().then(() => {
                     musicPlaying = true;
+
+                    // Show overlay again
+                    fadeOverlay.classList.remove('hidden');
+
+                    // Fade in volume
+                    let vol = 0;
+                    const fadeInterval = setInterval(() => {
+                        vol += 0.02;
+                        if (vol >= 1) {
+                            vol = 1;
+                            clearInterval(fadeInterval);
+                        }
+                        audio.volume = vol;
+                    }, 50);
+
+                    setTimeout(() => {
+                        fadeOverlay.classList.add('hidden');
+                    }, CONFIG.fadeInDuration * 1000);
+
                     initPage3();
                 }).catch(() => {});
             };
