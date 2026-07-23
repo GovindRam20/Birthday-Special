@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Tara - Perfect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-pink: #ff1493;
+            --neon-pink-light: #ff69b4;
+            --gold: #ffd700;
+            --text-light: #fff;
+            --font-script: 'Great Vibes', cursive;
+            --font-body: 'Poppins', sans-serif;
+            --font-display: 'Playfair Display', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; overflow: hidden; font-family: var(--font-body); background: #0d0d1a; }
+
+        /* Particles */
+        .particles-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .particle { position: absolute; border-radius: 50%; opacity: 0.4; animation: float-particle linear infinite; }
+        @keyframes float-particle {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.4; }
+            85% { opacity: 0.4; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Stars */
+        .star { position: absolute; color: #fff; font-size: 14px; animation: twinkle ease-in-out infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.15); } }
+
+        /* Page transitions */
+        .page { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: none; align-items: center; justify-content: center; overflow: hidden; z-index: 1; }
+        .page.active { display: flex; }
+
+        .page-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .page-bg::before { content: ''; position: absolute; top: -20%; left: -20%; width: 140%; height: 140%; background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 50%); animation: bg-rotate 30s linear infinite; }
+        @keyframes bg-rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Content Box */
+        .content-box { position: relative; z-index: 10; width: 92%; max-width: 480px; max-height: 88vh; background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); border-radius: 24px; padding: 28px 22px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 16px; overflow-y: auto; overflow-x: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08); animation: box-enter 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; opacity: 0; transform: scale(0.92) translateY(15px); }
+        @keyframes box-enter { to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        /* Titles */
+        .main-title { font-family: var(--font-script); font-size: clamp(1.8rem, 5vw, 3rem); color: var(--text-light); text-shadow: 0 2px 8px rgba(0,0,0,0.3), 0 0 25px rgba(255,20,147,0.25); line-height: 1.15; margin: 0; animation: title-glow 3s ease-in-out infinite; }
+        @keyframes title-glow { 0%, 100% { text-shadow: 0 2px 8px rgba(0,0,0,0.3), 0 0 15px rgba(255,20,147,0.15); } 50% { text-shadow: 0 2px 8px rgba(0,0,0,0.3), 0 0 35px rgba(255,20,147,0.4); } }
+
+        .title-underline { width: 60px; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-pink), transparent); margin: 8px auto 0; border-radius: 2px; animation: underline-pulse 2s ease infinite; }
+        @keyframes underline-pulse { 0%, 100% { width: 50px; opacity: 0.5; } 50% { width: 90px; opacity: 1; } }
+
+        /* Typewriter */
+        .typewriter-box { width: 100%; padding: 6px 4px; min-height: 40px; }
+        .typewriter-text { font-family: var(--font-body); font-size: clamp(0.85rem, 2vw, 1rem); color: rgba(255,255,255,0.92); line-height: 1.7; text-align: center; font-weight: 400; }
+        .typing-cursor { display: inline-block; width: 2px; height: 0.9em; background: var(--neon-pink); margin-left: 2px; vertical-align: middle; animation: cursor-fade 1.2s ease-in-out infinite; border-radius: 1px; }
+        @keyframes cursor-fade { 0%, 100% { opacity: 0; } 50% { opacity: 0.8; } }
+
+        /* Buttons */
+        .action-btn { position: relative; padding: 14px 32px; font-family: var(--font-body); font-size: clamp(0.85rem, 2vw, 0.95rem); font-weight: 600; color: var(--text-light); background: linear-gradient(135deg, var(--neon-pink), var(--neon-pink-light)); border: none; border-radius: 50px; cursor: pointer; overflow: hidden; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 15px rgba(255,20,147,0.35); margin-top: 10px; letter-spacing: 0.5px; text-transform: uppercase; flex-shrink: 0; white-space: nowrap; opacity: 0; transform: scale(0.85); animation: btn-pop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards; }
+        @keyframes btn-pop { to { opacity: 1; transform: scale(1); } }
+        .action-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 25px rgba(255,20,147,0.45); }
+        .action-btn:active { transform: translateY(0) scale(0.97); }
+        .btn-shine { position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent); transition: left 0.5s ease; }
+        .action-btn:hover .btn-shine { left: 100%; }
+
+        /* Magic Button Special */
+        .magic-btn { background: linear-gradient(135deg, #ff1493, #ff6b9d, #c44569, #ff1493); background-size: 300% 300%; animation: magic-gradient 3s ease infinite; font-size: clamp(0.9rem, 2.2vw, 1.05rem); padding: 16px 36px; }
+        @keyframes magic-gradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* Heart burst */
+        .heart-burst { position: fixed; pointer-events: none; z-index: 9999; font-size: 16px; animation: heart-burst-anim 1s ease-out forwards; }
+        @keyframes heart-burst-anim { 0% { transform: scale(0) translate(0, 0); opacity: 1; } 100% { transform: scale(1.5) translate(var(--tx), var(--ty)); opacity: 0; } }
+
+        /* Confetti */
+        .confetti { position: fixed; pointer-events: none; z-index: 9999; animation: confetti-fall linear forwards; }
+        @keyframes confetti-fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+        /* ===== LYRICS PAGE STYLES ===== */
+        .lyrics-page-box { position: relative; z-index: 10; width: 95%; max-width: 600px; height: 85vh; background: rgba(0,0,0,0.25); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+
+        /* Visualizer */
+        .visualizer { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 35px; margin-bottom: 15px; flex-shrink: 0; }
+        .v-bar { width: 4px; background: linear-gradient(to top, var(--neon-pink), var(--gold)); border-radius: 2px; animation: v-dance 0.5s ease-in-out infinite alternate; }
+        .v-bar:nth-child(1) { height: 12px; animation-delay: 0s; }
+        .v-bar:nth-child(2) { height: 22px; animation-delay: 0.1s; }
+        .v-bar:nth-child(3) { height: 30px; animation-delay: 0.2s; }
+        .v-bar:nth-child(4) { height: 18px; animation-delay: 0.15s; }
+        .v-bar:nth-child(5) { height: 26px; animation-delay: 0.05s; }
+        .v-bar:nth-child(6) { height: 15px; animation-delay: 0.25s; }
+        .v-bar:nth-child(7) { height: 24px; animation-delay: 0.1s; }
+        @keyframes v-dance { 0% { transform: scaleY(0.5); } 100% { transform: scaleY(1); } }
+        .visualizer.paused .v-bar { animation-play-state: paused; height: 4px !important; }
+
+        /* Lyrics Scroll Container */
+        .lyrics-scroll { width: 100%; flex: 1; overflow-y: auto; overflow-x: hidden; padding: 10px 5px; scroll-behavior: smooth; }
+        .lyrics-scroll::-webkit-scrollbar { width: 3px; }
+        .lyrics-scroll::-webkit-scrollbar-thumb { background: rgba(255,20,147,0.3); border-radius: 3px; }
+
+        /* Section Headers */
+        .lyric-section { font-family: var(--font-script); font-size: clamp(1.4rem, 3.5vw, 2rem); color: var(--gold); text-shadow: 0 0 15px rgba(255,215,0,0.3); margin: 25px 0 15px; opacity: 0; transform: translateY(15px); transition: all 0.8s ease; }
+        .lyric-section.visible { opacity: 1; transform: translateY(0); }
+
+        /* Paragraph Container */
+        .lyric-paragraph { margin: 12px 0; padding: 8px 0; line-height: 2.2; }
+
+        /* Individual Word */
+        .lyric-word { display: inline-block; font-family: var(--font-body); font-size: clamp(1rem, 2.5vw, 1.25rem); color: rgba(255,255,255,0.25); margin: 0 3px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0; transform: translateY(8px); }
+        .lyric-word.visible { opacity: 1; transform: translateY(0); }
+        .lyric-word.active { color: var(--neon-pink-light); text-shadow: 0 0 12px rgba(255,105,180,0.5), 0 0 25px rgba(255,105,180,0.2); font-weight: 500; transform: scale(1.08); }
+        .lyric-word.past { color: rgba(255,255,255,0.5); text-shadow: none; transform: scale(1); }
+
+        /* End Message */
+        .end-message { font-family: var(--font-script); font-size: clamp(1.8rem, 5vw, 3rem); color: var(--gold); text-shadow: 0 0 20px rgba(255,215,0,0.4); margin: 30px 0; opacity: 0; transform: scale(0.8); transition: all 1s ease; }
+        .end-message.show { opacity: 1; transform: scale(1); }
+
+        .end-sub { font-family: var(--font-body); font-size: clamp(0.8rem, 2vw, 0.95rem); color: rgba(255,255,255,0.7); margin-top: 8px; letter-spacing: 2px; text-transform: uppercase; }
+
+        /* Floating hearts */
+        .heart-float { position: absolute; font-size: 14px; color: var(--neon-pink); opacity: 0.6; animation: heart-float-anim 4s ease-in-out infinite; pointer-events: none; }
+        @keyframes heart-float-anim { 0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; } 50% { transform: translateY(-20px) scale(1.2); opacity: 0.9; } }
+
+        /* Watermark */
+        .watermark { position: fixed; bottom: 10px; right: 12px; font-family: var(--font-script); font-size: 0.9rem; color: rgba(255,255,255,0.3); z-index: 10000; pointer-events: none; text-shadow: 0 0 6px rgba(255,20,147,0.15); letter-spacing: 1px; }
+
+        /* Responsive */
+        @media (max-width: 480px) { .content-box { width: 94%; padding: 20px 16px; } .lyrics-page-box { width: 96%; padding: 15px; } .lyric-word { margin: 0 2px; font-size: 0.95rem; } }
+        @media (max-height: 650px) { .content-box { max-height: 92vh; padding: 16px 12px; } .main-title { font-size: clamp(1.5rem, 4vw, 2.5rem); } }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="particles-container" id="particles"></div>
+    <div class="watermark">Govind Ram</div>
+
+    <!-- PAGE 1: Welcome -->
+    <section class="page page-1 active" id="page1">
+        <div class="page-bg" style="background: linear-gradient(135deg, #0d0d1a 0%, #1a0a2e 15%, #2d1b4e 35%, #4a1942 55%, #6b1a3e 75%, #8b1a3e 100%);"></div>
+        <div class="floating-elements" id="float1"></div>
+        <div class="content-box">
+            <div style="font-size: 3rem; margin-bottom: 10px; animation: gift-bounce 2s ease-in-out infinite;">🎵</div>
+            <h1 class="main-title">A Special Song</h1>
+            <div class="title-underline"></div>
+            <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase;">For My Favorite Friend</p>
+
+            <button class="action-btn" id="btn1" style="margin-top: 25px;">
+                <span class="btn-text">Click Here for Magic</span>
+                <span class="btn-shine"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- PAGE 2: Birthday Message -->
+    <section class="page page-2" id="page2">
+        <div class="page-bg" style="background: linear-gradient(135deg, #0d0d1a 0%, #1a0a2e 15%, #2d1b4e 30%, #4a1942 50%, #6b1a4e 70%, #8b1a5e 85%, #ab1a6e 100%);"></div>
+        <div class="floating-elements" id="float2"></div>
+        <div class="content-box">
+            <div style="font-size: 2.5rem; margin-bottom: 5px;">🎂</div>
+            <h1 class="main-title" style="font-size: clamp(1.5rem, 4vw, 2.5rem);">Happy Birthday</h1>
+            <h2 class="main-title" style="color: var(--gold); font-size: clamp(1.8rem, 5vw, 3rem); margin-top: -5px;">My Favorite Friend</h2>
+            <div class="title-underline"></div>
+            <div class="typewriter-box" style="margin-top: 10px;">
+                <p class="typewriter-text" id="tw2a"></p>
+                <p class="typewriter-text" id="tw2b"></p>
+                <p class="typewriter-text" id="tw2c"></p>
+                <span class="typing-cursor" id="cur2"></span>
+            </div>
+            <button class="action-btn magic-btn" id="btn2" style="display:none;">
+                <span class="btn-text">✨ Click Here for Magic</span>
+                <span class="btn-shine"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- PAGE 3: Lyrics -->
+    <section class="page page-3" id="page3">
+        <div class="page-bg" style="background: linear-gradient(135deg, #0a0a1a 0%, #1a0a1a 15%, #2d1b2e 30%, #4a1a3e 45%, #6b1a4e 60%, #8b1a5e 75%, #ab1a6e 90%, #cb1a7e 100%);"></div>
+        <div class="floating-elements" id="float3"></div>
+        <div class="lyrics-page-box">
+            <div class="visualizer" id="visualizer">
+                <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
+                <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
+                <div class="v-bar"></div>
+            </div>
+            <div class="lyrics-scroll" id="lyricsScroll">
+                <div id="lyricsContent"></div>
+                <div class="end-message" id="endMessage">
+                    <div>🎉 Happy Birthday Tara! 🎉</div>
+                    <div class="end-sub">My Favorite Friend Forever</div>
+                </div>
+            </div>
+            <button class="action-btn" id="replayBtn" style="display:none; margin-top: 15px;">
+                <span class="btn-text">🔄 Play Again</span>
+                <span class="btn-shine"></span>
+            </button>
+            <audio id="bgMusic">
+                <source src="music/perfect.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </section>
+
+    <script>
+        // ============================================
+        // CONFIG - YEH VARIABLE HAI, ISKO CHANGE KAR SAKTE HO
+        // ============================================
+        const CONFIG = {
+            typewriterSpeed: 45,
+            wordPreload: 0.5,  // Kitne seconds pehle word dikhe (default 0.5)
+        };
+
+        let isTyping = false;
+        let typingTimeouts = [];
+        let musicPlaying = false;
+        let lyricsInterval = null;
+
+        // ============================================
+        // LYRICS DATA - WORD BY WORD WITH TIMINGS (seconds)
+        // ============================================
+        const LYRICS_DATA = [
+            // ===== VERSE 1 =====
+            { section: "Verse 1", type: "section" },
+            { words: [
+                { text: "Well", time: 5.100 }, { text: "I", time: 5.300 }, { text: "found", time: 5.500 },
+                { text: "a", time: 6.100 }, { text: "woman,", time: 6.300 },
+                { text: "Stronger", time: 8.900 }, { text: "than", time: 9.600 }, { text: "anyone", time: 9.900 },
+                { text: "I", time: 10.500 }, { text: "know.", time: 10.800 },
+                { text: "She", time: 12.700 }, { text: "shares", time: 13.200 }, { text: "my", time: 13.700 },
+                { text: "dreams,", time: 14.000 }, { text: "I", time: 14.900 }, { text: "hope", time: 15.100 },
+                { text: "that", time: 15.400 }, { text: "someday", time: 15.700 }, { text: "I'll", time: 16.600 },
+                { text: "share", time: 16.900 }, { text: "her", time: 17.200 }, { text: "home.", time: 17.400 }
+            ], type: "paragraph" },
+
+            // ===== VERSE 2 =====
+            { section: "Verse 2", type: "section" },
+            { words: [
+                { text: "I", time: 20.100 }, { text: "found", time: 20.500 }, { text: "a", time: 21.000 },
+                { text: "love,", time: 21.200 }, { text: "To", time: 24.400 }, { text: "carry", time: 24.700 },
+                { text: "more", time: 25.200 }, { text: "than", time: 25.800 }, { text: "just", time: 26.100 },
+                { text: "my", time: 26.400 }, { text: "secrets.", time: 26.700 },
+                { text: "To", time: 28.100 }, { text: "carry", time: 28.300 }, { text: "love,", time: 28.900 },
+                { text: "To", time: 30.000 }, { text: "carry", time: 30.200 }, { text: "children", time: 30.800 },
+                { text: "of", time: 31.900 }, { text: "our", time: 32.200 }, { text: "own.", time: 32.600 }
+            ], type: "paragraph" },
+
+            // ===== PRE-CHORUS =====
+            { section: "Pre-Chorus", type: "section" },
+            { words: [
+                { text: "We", time: 34.200 }, { text: "are", time: 34.800 }, { text: "still", time: 35.100 },
+                { text: "kids,", time: 35.500 }, { text: "but", time: 36.000 }, { text: "we're", time: 36.300 },
+                { text: "so", time: 36.700 }, { text: "in", time: 37.300 }, { text: "love.", time: 38.000 },
+                { text: "Fighting", time: 39.100 }, { text: "against", time: 39.900 }, { text: "all", time: 41.000 },
+                { text: "odds,", time: 41.500 }, { text: "I", time: 43.000 }, { text: "know", time: 43.200 },
+                { text: "we'll", time: 43.800 }, { text: "be", time: 44.200 }, { text: "alright", time: 44.900 },
+                { text: "this", time: 47.300 }, { text: "time.", time: 47.700 },
+                { text: "Darling,", time: 50.000 }, { text: "just", time: 51.200 }, { text: "hold", time: 51.600 },
+                { text: "my", time: 52.300 }, { text: "hand,", time: 52.700 }, { text: "Be", time: 53.900 },
+                { text: "my", time: 54.300 }, { text: "girl,", time: 54.700 }, { text: "I'll", time: 55.300 },
+                { text: "be", time: 55.600 }, { text: "your", time: 56.100 }, { text: "man.", time: 56.600 },
+                { text: "I", time: 58.000 }, { text: "see", time: 58.300 }, { text: "my", time: 58.800 },
+                { text: "future", time: 59.200 }, { text: "in", time: 60.600 }, { text: "your", time: 61.000 },
+                { text: "eyes.", time: 61.400 }
+            ], type: "paragraph" },
+
+            // ===== CHORUS =====
+            { section: "Chorus", type: "section" },
+            { words: [
+                { text: "Baby,", time: 65.100 }, { text: "I'm", time: 67.100 }, { text: "dancing", time: 68.500 },
+                { text: "in", time: 69.500 }, { text: "the", time: 69.900 }, { text: "dark,", time: 70.200 },
+                { text: "With", time: 72.000 }, { text: "you", time: 72.400 }, { text: "between", time: 73.000 },
+                { text: "my", time: 73.900 }, { text: "arms.", time: 74.200 },
+                { text: "Barefoot", time: 76.200 }, { text: "on", time: 77.300 }, { text: "the", time: 77.800 },
+                { text: "grass,", time: 78.100 }, { text: "Listening", time: 80.000 }, { text: "to", time: 80.700 },
+                { text: "our", time: 81.000 }, { text: "favourite", time: 81.300 }, { text: "song.", time: 81.700 },
+                { text: "When", time: 82.900 }, { text: "I", time: 83.200 }, { text: "saw", time: 83.500 },
+                { text: "you", time: 84.000 }, { text: "in", time: 84.400 }, { text: "that", time: 84.800 },
+                { text: "dress,", time: 85.200 }, { text: "Looking", time: 86.800 }, { text: "so", time: 87.200 },
+                { text: "beautiful,", time: 87.600 }, { text: "I", time: 89.800 }, { text: "don't", time: 90.100 },
+                { text: "deserve", time: 90.600 }, { text: "this.", time: 91.800 },
+                { text: "Darling,", time: 92.800 }, { text: "you", time: 93.800 }, { text: "look", time: 94.200 },
+                { text: "perfect", time: 95.000 }, { text: "tonight.", time: 96.500 }
+            ], type: "paragraph" },
+
+            // ===== CHORUS (REPRISE) =====
+            { section: "Chorus", type: "section" },
+            { words: [
+                { text: "Baby,", time: 110.000 }, { text: "I'm", time: 112.200 }, { text: "dancing", time: 113.600 },
+                { text: "in", time: 114.600 }, { text: "the", time: 115.100 }, { text: "dark,", time: 115.300 },
+                { text: "With", time: 117.100 }, { text: "you", time: 117.500 }, { text: "between", time: 118.200 },
+                { text: "my", time: 119.000 }, { text: "arms.", time: 119.300 },
+                { text: "Barefoot", time: 121.300 }, { text: "on", time: 122.400 }, { text: "the", time: 122.900 },
+                { text: "grass,", time: 123.200 }, { text: "Listening", time: 125.100 }, { text: "to", time: 125.900 },
+                { text: "our", time: 126.200 }, { text: "favourite", time: 126.500 }, { text: "song.", time: 126.900 },
+                { text: "I", time: 128.000 }, { text: "have", time: 128.300 }, { text: "faith", time: 128.800 },
+                { text: "in", time: 129.500 }, { text: "what", time: 129.800 }, { text: "I", time: 130.200 },
+                { text: "see.", time: 130.500 }, { text: "Now", time: 131.900 }, { text: "I", time: 132.300 },
+                { text: "know", time: 132.600 }, { text: "I", time: 133.100 }, { text: "have", time: 133.300 },
+                { text: "met", time: 133.700 }, { text: "an", time: 134.200 }, { text: "angel", time: 134.500 },
+                { text: "in", time: 136.100 }, { text: "person.", time: 136.600 }
+            ], type: "paragraph" },
+
+            // ===== OUTRO =====
+            { section: "Outro", type: "section" },
+            { words: [
+                { text: "And", time: 138.100 }, { text: "she", time: 138.500 }, { text: "looks", time: 139.400 },
+                { text: "perfect,", time: 140.100 }, { text: "I", time: 142.000 }, { text: "don't", time: 142.300 },
+                { text: "deserve", time: 142.800 }, { text: "this.", time: 144.000 },
+                { text: "You", time: 146.100 }, { text: "look", time: 146.500 },
+                { text: "perfect", time: 147.200 }, { text: "tonight.", time: 148.800 }
+            ], type: "paragraph" }
+        ];
+
+        // ============================================
+        // INIT
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            initParticles();
+            createFloatingElements(1);
+
+            document.getElementById('btn1').onclick = function() {
+                createHeartBurst(this);
+                createConfetti();
+                goToPage(2);
+            };
+        });
+
+        // ============================================
+        // PAGE 2: Birthday Message
+        // ============================================
+        function initPage2() {
+            clearTyping();
+            const twa = document.getElementById('tw2a');
+            const twb = document.getElementById('tw2b');
+            const twc = document.getElementById('tw2c');
+            const btn = document.getElementById('btn2');
+            const cur = document.getElementById('cur2');
+
+            btn.style.display = 'none';
+            twa.textContent = '';
+            twb.textContent = '';
+            twc.textContent = '';
+            cur.style.display = 'inline-block';
+
+            typeText(twa, "Pure dil se ye chahta hoon", function() {
+                setTimeout(function() {
+                    typeText(twb, "Ki aap hamesha smile karte raho", function() {
+                        setTimeout(function() {
+                            typeText(twc, "Aapki har khwahish poori ho aur aap hamesha khush raho", function() {
+                                cur.style.display = 'none';
+                                showButton('btn2', 600);
+                            });
+                        }, 400);
+                    });
+                }, 400);
+            });
+
+            btn.onclick = function() {
+                createHeartBurst(btn);
+                createConfetti();
+                goToPage(3);
+            };
+        }
+
+        // ============================================
+        // PAGE 3: Lyrics with Word-by-Word Sync
+        // ============================================
+        function initPage3() {
+            const content = document.getElementById('lyricsContent');
+            const audio = document.getElementById('bgMusic');
+            const replayBtn = document.getElementById('replayBtn');
+            const endMsg = document.getElementById('endMessage');
+            const scroll = document.getElementById('lyricsScroll');
+
+            // Build lyrics HTML
+            content.innerHTML = '';
+            let wordIndex = 0;
+            const allWords = [];
+
+            LYRICS_DATA.forEach(item => {
+                if (item.type === 'section') {
+                    const sec = document.createElement('div');
+                    sec.className = 'lyric-section';
+                    sec.textContent = item.section;
+                    content.appendChild(sec);
+                } else if (item.type === 'paragraph') {
+                    const para = document.createElement('div');
+                    para.className = 'lyric-paragraph';
+
+                    item.words.forEach(w => {
+                        const span = document.createElement('span');
+                        span.className = 'lyric-word';
+                        span.id = 'word-' + wordIndex;
+                        span.textContent = w.text;
+                        span.dataset.time = w.time;
+                        para.appendChild(span);
+                        allWords.push({ el: span, time: w.time, index: wordIndex });
+                        wordIndex++;
+                    });
+
+                    content.appendChild(para);
+                }
+            });
+
+            // Hide end message initially
+            endMsg.classList.remove('show');
+            replayBtn.style.display = 'none';
+
+            // Play music
+            audio.currentTime = 0;
+            audio.play().then(() => {
+                musicPlaying = true;
+                startWordSync(allWords, endMsg, replayBtn, scroll);
+            }).catch(() => {
+                // Show tap to play
+                const tapMsg = document.createElement('div');
+                tapMsg.className = 'lyric-word visible';
+                tapMsg.textContent = "🔊 Tap anywhere to play music";
+                tapMsg.style.cursor = 'pointer';
+                tapMsg.style.fontSize = '1.2rem';
+                tapMsg.style.color = 'var(--gold)';
+                content.innerHTML = '';
+                content.appendChild(tapMsg);
+
+                document.body.addEventListener('click', function playOnTap() {
+                    audio.play().then(() => {
+                        musicPlaying = true;
+                        document.body.removeEventListener('click', playOnTap);
+                        initPage3();
+                    }).catch(() => {});
+                }, { once: true });
+            });
+
+            // Replay button
+            replayBtn.onclick = function() {
+                replayBtn.style.display = 'none';
+                endMsg.classList.remove('show');
+                audio.currentTime = 0;
+                audio.play().then(() => {
+                    musicPlaying = true;
+                    initPage3();
+                }).catch(() => {});
+            };
+
+            // When song ends
+            audio.onended = function() {
+                musicPlaying = false;
+                document.getElementById('visualizer').classList.add('paused');
+
+                // Show end message
+                setTimeout(() => {
+                    endMsg.classList.add('show');
+                    endMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 500);
+
+                // Show replay button after 10 seconds
+                setTimeout(() => {
+                    replayBtn.style.display = 'inline-block';
+                    replayBtn.style.opacity = '0';
+                    replayBtn.style.transform = 'scale(0.85)';
+                    setTimeout(() => {
+                        replayBtn.style.opacity = '1';
+                        replayBtn.style.transform = 'scale(1)';
+                    }, 50);
+                }, 10000);
+            };
+        }
+
+        function startWordSync(allWords, endMsg, replayBtn, scroll) {
+            const audio = document.getElementById('bgMusic');
+            let lastActiveIndex = -1;
+
+            if (lyricsInterval) clearInterval(lyricsInterval);
+
+            lyricsInterval = setInterval(() => {
+                if (!musicPlaying || audio.paused || audio.ended) {
+                    if (audio.ended) clearInterval(lyricsInterval);
+                    return;
+                }
+
+                const currentTime = audio.currentTime;
+
+                // Show words that should be visible (with preload)
+                for (let i = 0; i < allWords.length; i++) {
+                    const w = allWords[i];
+                    const showTime = w.time - CONFIG.wordPreload;
+
+                    if (currentTime >= showTime) {
+                        w.el.classList.add('visible');
+                    }
+
+                    if (currentTime >= w.time && currentTime < w.time + 1.5) {
+                        if (lastActiveIndex !== i) {
+                            // Remove active from previous
+                            if (lastActiveIndex >= 0 && allWords[lastActiveIndex]) {
+                                allWords[lastActiveIndex].el.classList.remove('active');
+                                allWords[lastActiveIndex].el.classList.add('past');
+                            }
+                            // Set current active
+                            w.el.classList.add('active');
+                            w.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            lastActiveIndex = i;
+                        }
+                    }
+                }
+            }, 50);
+        }
+
+        // ============================================
+        // NAVIGATION
+        // ============================================
+        function goToPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+            createFloatingElements(num);
+
+            if (num === 2) initPage2();
+            if (num === 3) initPage3();
+        }
+
+        // ============================================
+        // TYPEWRITER
+        // ============================================
+        function typeText(element, text, callback) {
+            if (!element) return;
+            isTyping = true;
+            let i = 0;
+            element.textContent = '';
+
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    const t = setTimeout(type, CONFIG.typewriterSpeed);
+                    typingTimeouts.push(t);
+                } else {
+                    isTyping = false;
+                    if (callback) callback();
+                }
+            }
+            type();
+        }
+
+        function clearTyping() {
+            typingTimeouts.forEach(t => clearTimeout(t));
+            typingTimeouts = [];
+            isTyping = false;
+        }
+
+        function showButton(btnId, delay) {
+            setTimeout(() => {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.style.display = 'inline-block';
+                    btn.style.opacity = '0';
+                    btn.style.transform = 'scale(0.85)';
+                    setTimeout(() => {
+                        btn.style.opacity = '1';
+                        btn.style.transform = 'scale(1)';
+                    }, 50);
+                }
+            }, delay);
+        }
+
+        // ============================================
+        // PARTICLES
+        // ============================================
+        function initParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            const colors = ['#ff69b4', '#ffb6c1', '#ffc0cb', '#ffe4e1', '#e6e6fa', '#b2ebf2', '#ffd700', '#ff1493'];
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 5 + 2;
+                p.style.cssText = `width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};left:${Math.random()*100}%;animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*6}s;box-shadow:0 0 ${size*2}px currentColor;`;
+                container.appendChild(p);
+            }
+        }
+
+        // ============================================
+        // FLOATING ELEMENTS
+        // ============================================
+        function createFloatingElements(pageNum) {
+            const container = document.getElementById('float' + pageNum);
+            if (!container) return;
+            container.innerHTML = '';
+
+            for (let i = 0; i < 15; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.innerHTML = '&#10022;';
+                star.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${Math.random()*10+8}px;animation-duration:${Math.random()*3+2}s;animation-delay:${Math.random()*2}s;color:${['#fff','#ffe4e1','#ffc0cb','#ffd700'][Math.floor(Math.random()*4)]};`;
+                container.appendChild(star);
+            }
+
+            if (pageNum === 2) {
+                for (let i = 0; i < 8; i++) {
+                    const h = document.createElement('div');
+                    h.className = 'heart-float';
+                    h.innerHTML = '&#9829;';
+                    h.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${Math.random()*10+10}px;animation-duration:${Math.random()*3+3}s;animation-delay:${Math.random()*2}s;color:${['#ff1493','#ff69b4','#ffb6c1'][Math.floor(Math.random()*3)]};`;
+                    container.appendChild(h);
+                }
+            }
+        }
+
+        // ============================================
+        // EFFECTS
+        // ============================================
+        function createConfetti() {
+            const colors = ['#ff1493','#ff69b4','#ffb6c1','#ffc0cb','#ffe4e1','#e6e6fa','#b2ebf2','#ffd700','#ff6347','#87ceeb'];
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const c = document.createElement('div');
+                    c.className = 'confetti';
+                    const size = Math.random() * 6 + 3;
+                    c.style.cssText = `left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};width:${size}px;height:${size}px;border-radius:${Math.random()>0.5?'50%':'0'};animation-duration:${Math.random()*2+1.5}s;`;
+                    document.body.appendChild(c);
+                    setTimeout(() => c.remove(), 3500);
+                }, i * 12);
+            }
+        }
+
+        function createHeartBurst(element) {
+            const rect = element.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            for (let i = 0; i < 8; i++) {
+                const h = document.createElement('div');
+                h.className = 'heart-burst';
+                h.innerHTML = '&#9829;';
+                const angle = (i / 8) * 360;
+                const dist = Math.random() * 60 + 30;
+                h.style.cssText = `left:${cx}px;top:${cy}px;--tx:${Math.cos(angle*Math.PI/180)*dist}px;--ty:${Math.sin(angle*Math.PI/180)*dist}px;font-size:${Math.random()*10+8}px;color:${['#ff1493','#ff69b4','#ffb6c1'][Math.floor(Math.random()*3)]};`;
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 1000);
+            }
+        }
+    </script>
+</body>
+</html>
