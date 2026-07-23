@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Happy Birthday Tara - Perfect</title>
+    <title>For Noha(Remember you are Shorter than me) - Perfect</title>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -95,7 +95,7 @@
         .visualizer.paused .v-bar { animation-play-state: paused; height: 4px !important; }
 
         /* Lyrics Scroll Container */
-        .lyrics-scroll { width: 100%; flex: 1; overflow-y: auto; overflow-x: hidden; padding: 10px 5px; scroll-behavior: smooth; }
+        .lyrics-scroll { width: 100%; flex: 1; overflow-y: auto; overflow-x: hidden; padding: 10px 5px; }
         .lyrics-scroll::-webkit-scrollbar { width: 3px; }
         .lyrics-scroll::-webkit-scrollbar-thumb { background: rgba(255,20,147,0.3); border-radius: 3px; }
 
@@ -267,6 +267,7 @@
         @media (max-height: 650px) { .content-box { max-height: 92vh; padding: 16px 12px; } .main-title { font-size: clamp(1.5rem, 4vw, 2.5rem); } }
     </style>
 <base target="_blank">
+<base target="_blank">
 </head>
 <body>
     <div class="particles-container" id="particles"></div>
@@ -280,7 +281,7 @@
             <div style="font-size: 3rem; margin-bottom: 10px; animation: gift-bounce 2s ease-in-out infinite;">🎵</div>
             <h1 class="main-title">A Special Song</h1>
             <div class="title-underline"></div>
-            <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase;">For My Favorite Friend</p>
+            <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase;">For My Favorite One</p>
 
             <button class="action-btn" id="btn1" style="margin-top: 25px;">
                 <span class="btn-text">Click Here for Magic</span>
@@ -289,14 +290,14 @@
         </div>
     </section>
 
-    <!-- PAGE 2: Birthday Message -->
+    <!-- PAGE 2: Message for Noha -->
     <section class="page page-2" id="page2">
         <div class="page-bg" style="background: linear-gradient(135deg, #0d0d1a 0%, #1a0a2e 15%, #2d1b4e 30%, #4a1942 50%, #6b1a4e 70%, #8b1a5e 85%, #ab1a6e 100%);"></div>
         <div class="floating-elements" id="float2"></div>
         <div class="content-box">
-            <div style="font-size: 2.5rem; margin-bottom: 5px;">🎂</div>
-            <h1 class="main-title" style="font-size: clamp(1.5rem, 4vw, 2.5rem);">Happy Birthday</h1>
-            <h2 class="main-title" style="color: var(--gold); font-size: clamp(1.8rem, 5vw, 3rem); margin-top: -5px;">My Favorite Friend</h2>
+            <div style="font-size: 2.5rem; margin-bottom: 5px;">💫</div>
+            <h1 class="main-title" style="font-size: clamp(1.5rem, 4vw, 2.5rem);">Dear Noha</h1>
+            <h2 class="main-title" style="color: var(--gold); font-size: clamp(1.8rem, 5vw, 3rem); margin-top: -5px;">My Favorite One</h2>
             <div class="title-underline"></div>
             <div class="typewriter-box" style="margin-top: 10px;">
                 <p class="typewriter-text" id="tw2a"></p>
@@ -334,8 +335,8 @@
             <div class="lyrics-scroll" id="lyricsScroll">
                 <div id="lyricsContent"></div>
                 <div class="end-message" id="endMessage">
-                    <div>🎉 Happy Birthday Tara! 🎉</div>
-                    <div class="end-sub">My Favorite Friend Forever</div>
+                    <div>🌟 For You, Noha 🌟</div>
+                    <div class="end-sub">My Favorite One Forever</div>
                 </div>
             </div>
             <button class="action-btn" id="replayBtn" style="display:none; margin-top: 15px;">
@@ -355,13 +356,14 @@
         const CONFIG = {
             typewriterSpeed: 45,
             wordPreload: 0.2,
-            fadeInDuration: 2.5, // seconds for song fade-in overlay
+            fadeInDuration: 2.5,
         };
 
         let isTyping = false;
         let typingTimeouts = [];
         let musicPlaying = false;
         let lyricsInterval = null;
+        let scrollAnimationId = null;
 
         // ============================================
         // LYRICS DATA - WORD BY WORD WITH TIMINGS (seconds)
@@ -474,7 +476,7 @@
         });
 
         // ============================================
-        // PAGE 2: Birthday Message
+        // PAGE 2: Message for Noha
         // ============================================
         function initPage2() {
             clearTyping();
@@ -490,11 +492,11 @@
             twc.textContent = '';
             cur.style.display = 'inline-block';
 
-            typeText(twa, "Pure dil se ye chahta hoon", function() {
+            typeText(twa, "Thank you for always being there for me", function() {
                 setTimeout(function() {
-                    typeText(twb, "Ki aap hamesha smile karte raho", function() {
+                    typeText(twb, "For supporting me every single time", function() {
                         setTimeout(function() {
-                            typeText(twc, "Aapki har khwahish poori ho aur aap hamesha khush raho", function() {
+                            typeText(twc, "And for being my best friend. You mean the world to me.", function() {
                                 cur.style.display = 'none';
                                 showButton('btn2', 600);
                             });
@@ -642,7 +644,7 @@
                 // Show end message
                 setTimeout(() => {
                     endMsg.classList.add('show');
-                    endMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    smoothScrollTo(scroll, endMsg.offsetTop - scroll.clientHeight/2 + endMsg.clientHeight/2);
                 }, 500);
 
                 // Show replay button after 10 seconds
@@ -658,9 +660,42 @@
             };
         }
 
+        // ============================================
+        // SMOOTH SCROLL (requestAnimationFrame based)
+        // ============================================
+        function smoothScrollTo(element, targetY) {
+            // Cancel any existing scroll animation
+            if (scrollAnimationId) {
+                cancelAnimationFrame(scrollAnimationId);
+            }
+
+            const startY = element.scrollTop;
+            const diff = targetY - startY;
+            const duration = 800;
+            const startTime = performance.now();
+
+            function step(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // Ease-out cubic
+                const ease = 1 - Math.pow(1 - progress, 3);
+
+                element.scrollTop = startY + diff * ease;
+
+                if (progress < 1) {
+                    scrollAnimationId = requestAnimationFrame(step);
+                } else {
+                    scrollAnimationId = null;
+                }
+            }
+            scrollAnimationId = requestAnimationFrame(step);
+        }
+
         function startWordSync(allWords, endMsg, replayBtn, scroll) {
             const audio = document.getElementById('bgMusic');
             let lastActiveIndex = -1;
+            let lastScrollTime = 0;
+            let pendingScrollTarget = null;
 
             if (lyricsInterval) clearInterval(lyricsInterval);
 
@@ -690,7 +725,17 @@
                             }
                             // Set current active
                             w.el.classList.add('active');
-                            w.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                            // Queue scroll target (only update if enough time passed)
+                            const now = performance.now();
+                            if (now - lastScrollTime > 500) {
+                                lastScrollTime = now;
+                                const wordCenter = w.el.offsetTop + w.el.offsetHeight / 2;
+                                const scrollCenter = scroll.clientHeight / 2;
+                                pendingScrollTarget = wordCenter - scrollCenter;
+                                smoothScrollTo(scroll, pendingScrollTarget);
+                            }
+
                             lastActiveIndex = i;
                         }
                     }
